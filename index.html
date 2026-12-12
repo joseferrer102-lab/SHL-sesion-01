@@ -1,0 +1,1478 @@
+!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesión 01: Introducción a la Seguridad e Higiene y Conceptos Básicos (Edición Accesible ACACIA / UDL)</title>
+    <style>
+        /* ==========================================================================
+           VARIABLES Y CONFIGURACIÓN BASE (Pautas ACACIA - Gutiérrez y Restrepo / Martínez)
+           - Tipografía sin gracias (Sans-Serif): Trebuchet MS (Sección 3.1 ACACIA)
+           - Tamaño mínimo base >= 22pt equivalente (~20-22px en web) y nunca < 14pt (Sección 3.2)
+           - Evitar rojo, verde y naranja como únicos indicadores de estado (Sección 4.8 y 4.11)
+           ========================================================================== */
+        :root {
+            --bg-primary: #F8FAFC;
+            --bg-secondary: #FFFFFF;
+            --bg-accent: #EFF6FF;
+            --text-primary: #0F172A;
+            --text-secondary: #1E293B;
+            /* Paleta Institucional ACACIA / Alto Contraste (Morado/Azul profundo + Dorado/Cian) */
+            --brand-primary: #1E3A8A;      /* Azul marino profundo (Contraste > 10:1 sobre blanco) */
+            --brand-acacia: #6B1D5C;       /* Púrpura institucional ACACIA (Contraste > 9:1 sobre blanco) */
+            --brand-accent: #0369A1;       /* Azul petróleo accesible */
+            --status-ok-bg: #E0F2FE;
+            --status-ok-border: #0369A1;
+            --status-warn-bg: #FEF3C7;
+            --status-warn-border: #92400E;
+            --border-color: #94A3B8;
+            --focus-ring: #6B1D5C;
+            --font-scale: 1;
+            --para-spacing: 1.25em;        /* Sección 4.12: Espaciado entre párrafos sin líneas en blanco */
+            --line-height: 1.65;
+            --font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', Verdana, sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0B1120;
+            --bg-secondary: #1E293B;
+            --bg-accent: #0F172A;
+            --text-primary: #F8FAFC;
+            --text-secondary: #E2E8F0;
+            --brand-primary: #7DD3FC;
+            --brand-acacia: #F0ABFC;
+            --brand-accent: #38BDF8;
+            --status-ok-bg: #0C4A6E;
+            --status-ok-border: #7DD3FC;
+            --status-warn-bg: #451A03;
+            --status-warn-border: #FCD34D;
+            --border-color: #64748B;
+            --focus-ring: #F0ABFC;
+        }
+
+        [data-theme="high-contrast"] {
+            --bg-primary: #000000;
+            --bg-secondary: #000000;
+            --bg-accent: #121212;
+            --text-primary: #FFFFFF;
+            --text-secondary: #FFFF00;
+            --brand-primary: #00FFFF;
+            --brand-acacia: #FFFF00;
+            --brand-accent: #00FFFF;
+            --status-ok-bg: #000000;
+            --status-ok-border: #00FFFF;
+            --status-warn-bg: #000000;
+            --status-warn-border: #FFFF00;
+            --border-color: #FFFFFF;
+            --focus-ring: #FFFF00;
+        }
+
+        [data-dyslexic="true"] {
+            --font-family: 'Trebuchet MS', Verdana, Arial, sans-serif;
+            letter-spacing: 0.06em;
+            word-spacing: 0.14em;
+            --line-height: 1.85;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            /* Base de 20px (~15pt-22pt escalable) para garantizar legibilidad superior a 14pt */
+            font-size: calc(20px * var(--font-scale));
+            line-height: var(--line-height);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        /* Sección 4.12: Espaciado real entre párrafos mediante CSS (nunca líneas en blanco) */
+        p {
+            margin-bottom: var(--para-spacing);
+        }
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Enlace de salto para navegación por teclado y lectores de pantalla */
+        .skip-link {
+            position: absolute;
+            top: -60px;
+            left: 0;
+            background: var(--brand-acacia);
+            color: #FFFFFF;
+            padding: 12px 20px;
+            z-index: 2000;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 0 0 8px 0;
+        }
+        .skip-link:focus {
+            top: 0;
+            outline: 4px solid var(--focus-ring);
+        }
+
+        /* Clase visualmente oculta pero accesible para lectores de pantalla */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Barra Superior de Accesibilidad Universal */
+        .a11y-toolbar {
+            background-color: var(--bg-secondary);
+            border-bottom: 3px solid var(--brand-acacia);
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn-tool {
+            background-color: var(--bg-accent);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85em;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-tool:hover, .btn-tool:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+            border-color: var(--brand-primary);
+        }
+
+        .btn-tool[aria-pressed="true"] {
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            border-color: var(--brand-acacia);
+        }
+
+        [data-theme="high-contrast"] .btn-tool[aria-pressed="true"],
+        [data-theme="dark"] .btn-tool[aria-pressed="true"] {
+            color: #000000;
+        }
+
+        /* Barra de progreso */
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-accent);
+        }
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: var(--brand-acacia);
+            transition: width 0.25s ease;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+        }
+
+        /* Encabezado Principal sin fondos con degradados ni tramas (Sección 4.8) */
+        header.session-header {
+            background-color: var(--bg-secondary);
+            border: 3px solid var(--brand-acacia);
+            border-left: 12px solid var(--brand-acacia);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .unit-tag {
+            display: inline-block;
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            padding: 0.3rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.8em;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.75rem;
+        }
+
+        [data-theme="high-contrast"] .unit-tag,
+        [data-theme="dark"] .unit-tag {
+            color: #000000;
+        }
+
+        h1 {
+            font-size: 1.75em;
+            line-height: 1.25;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-size: 1.4em;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--brand-primary);
+            border-bottom: 3px solid var(--border-color);
+            padding-bottom: 0.4rem;
+        }
+
+        h3 {
+            font-size: 1.15em;
+            line-height: 1.35;
+            margin-bottom: 0.6rem;
+            color: var(--brand-acacia);
+        }
+
+        /* Navegación de Pestañas con soporte de flechas de teclado (Sección 6) */
+        nav.tabs-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background-color: var(--bg-secondary);
+            padding: 0.75rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+        }
+
+        .tab-btn {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 0.75rem 0.65rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85em;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .tab-btn:hover, .tab-btn:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+            border-color: var(--brand-acacia);
+        }
+
+        .tab-btn[aria-selected="true"] {
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            border-color: var(--brand-primary);
+        }
+
+        [data-theme="high-contrast"] .tab-btn[aria-selected="true"],
+        [data-theme="dark"] .tab-btn[aria-selected="true"] {
+            color: #000000;
+        }
+
+        /* Paneles de Módulos */
+        section.tab-panel {
+            display: none;
+        }
+        section.tab-panel.active {
+            display: block;
+        }
+
+        .content-card {
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        /* Cajas de énfasis con iconos/formas + borde (nunca solo color - Sección 4.8 y 4.11) */
+        .callout-box {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--brand-primary);
+            border-left: 8px solid var(--brand-primary);
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1.25rem 0;
+        }
+
+        .callout-warn {
+            background-color: var(--status-warn-bg);
+            border-color: var(--status-warn-border);
+            border-left-width: 8px;
+        }
+
+        /* Tarjetas de Conceptos y Etapas */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .item-card {
+            background-color: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-top: 6px solid var(--brand-acacia);
+            border-radius: 10px;
+            padding: 1.35rem;
+        }
+
+        .badge-label {
+            display: inline-block;
+            border: 2px solid var(--brand-primary);
+            color: var(--brand-primary);
+            font-weight: 700;
+            font-size: 0.75em;
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+        }
+
+        .formula-banner {
+            background-color: var(--bg-secondary);
+            border: 3px dashed var(--brand-acacia);
+            padding: 0.85rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.05em;
+            color: var(--brand-acacia);
+            margin: 1rem 0;
+        }
+
+        /* Tablas Simples Bidimensionales (Secciones 4.2 y 4.5 ACACIA: sin celdas combinadas ni vacías) */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.25rem 0;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table.accessible-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background-color: var(--bg-secondary);
+        }
+
+        table.accessible-table caption {
+            padding: 0.85rem 1rem;
+            font-weight: 700;
+            text-align: left;
+            background-color: var(--bg-accent);
+            border-bottom: 2px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        table.accessible-table th {
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            font-weight: 700;
+        }
+
+        [data-theme="high-contrast"] table.accessible-table th,
+        [data-theme="dark"] table.accessible-table th {
+            color: #000000;
+        }
+
+        table.accessible-table td {
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        table.accessible-table tbody tr:nth-child(even) {
+            background-color: var(--bg-primary);
+        }
+
+        /* Visualización de Sectores con Texturas/Patrones + Etiquetas Numéricas (Sección 4.8) */
+        .sector-item {
+            margin-bottom: 1.15rem;
+            padding: 0.75rem;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+        .sector-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-weight: 700;
+            margin-bottom: 0.45rem;
+        }
+        .pattern-track {
+            width: 100%;
+            height: 20px;
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--text-primary);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .pattern-fill {
+            height: 100%;
+            /* Trama diagonal accesible para personas con daltonismo / baja visión (Sección 4.8) */
+            background-image: repeating-linear-gradient(
+                45deg,
+                var(--brand-primary),
+                var(--brand-primary) 10px,
+                var(--brand-acacia) 10px,
+                var(--brand-acacia) 20px
+            );
+        }
+
+        /* Simulador Interactivo Dinámica 1 */
+        .scenario-box {
+            border: 3px solid var(--brand-primary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.75rem;
+            background-color: var(--bg-secondary);
+        }
+
+        figure.scene-description {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.15rem;
+            margin: 1rem 0 1.25rem;
+        }
+
+        figure.scene-description figcaption {
+            font-weight: 700;
+            color: var(--brand-primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .field-block {
+            margin-bottom: 1.15rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 8px;
+            border: 2px solid var(--text-primary);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95em;
+        }
+
+        select:focus {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .btn-action {
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            border: 2px solid var(--brand-acacia);
+            padding: 0.75rem 1.35rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95em;
+            cursor: pointer;
+        }
+
+        [data-theme="high-contrast"] .btn-action,
+        [data-theme="dark"] .btn-action {
+            color: #000000;
+        }
+
+        .btn-action:hover, .btn-action:focus {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .feedback-panel {
+            margin-top: 1.15rem;
+            padding: 1.15rem;
+            border-radius: 8px;
+            border: 3px solid var(--brand-primary);
+            background-color: var(--bg-accent);
+            display: none;
+        }
+        .feedback-panel.show {
+            display: block;
+        }
+
+        /* Opciones de Autoevaluación */
+        .quiz-choice {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.9rem 1.1rem;
+            margin-bottom: 0.65rem;
+            background-color: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .quiz-choice:hover, .quiz-choice:focus {
+            border-color: var(--brand-acacia);
+            outline: 3px solid var(--focus-ring);
+        }
+
+        .quiz-choice.is-correct {
+            border: 3px solid var(--status-ok-border);
+            background-color: var(--status-ok-bg);
+            font-weight: 700;
+        }
+
+        .quiz-choice.is-incorrect {
+            border: 3px dashed var(--status-warn-border);
+            background-color: var(--status-warn-bg);
+        }
+
+        /* Lista ordenada de actividades (Sección 3.4) */
+        ol.acacia-list {
+            padding-left: 1.75rem;
+        }
+        ol.acacia-list li {
+            margin-bottom: 0.65rem;
+            font-weight: 600;
+        }
+        ol.acacia-list li::marker {
+            color: var(--brand-acacia);
+            font-weight: 700;
+        }
+
+        ul.acacia-bullets {
+            padding-left: 1.75rem;
+        }
+        ul.acacia-bullets li {
+            margin-bottom: 0.65rem;
+        }
+        ul.acacia-bullets li::marker {
+            color: var(--brand-acacia);
+        }
+
+        /* Enlaces descriptivos significativos (Sección 4.4) */
+        a.meaningful-link {
+            color: var(--brand-primary);
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+        a.meaningful-link:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .panel-footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.25rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        kbd {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            padding: 0.1rem 0.45rem;
+            font-family: monospace;
+            font-size: 0.9em;
+            font-weight: 700;
+        }
+
+        @media (max-width: 640px) {
+            body { font-size: calc(18px * var(--font-scale)); }
+            .a11y-toolbar { padding: 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#contenido-principal" class="skip-link">Saltar directamente al contenido principal de la sesión</a>
+
+    <!-- Barra Universal de Accesibilidad (WCAG / UDL / ACACIA) -->
+    <div class="a11y-toolbar" role="region" aria-label="Barra de herramientas de accesibilidad y personalización">
+        <div class="toolbar-group">
+            <span style="font-weight: 700; font-size: 0.85em;">Accesibilidad:</span>
+            <button type="button" class="btn-tool" id="btn-dec-font" aria-label="Disminuir tamaño de letra">A−</button>
+            <button type="button" class="btn-tool" id="btn-inc-font" aria-label="Aumentar tamaño de letra (mínimo 22pt equivalente)">A+</button>
+            <button type="button" class="btn-tool" id="btn-dyslexia" aria-pressed="false">Lectura Fácil (Dislexia)</button>
+            <button type="button" class="btn-tool" id="btn-theme">Contraste: Estándar</button>
+        </div>
+        <div class="toolbar-group">
+            <button type="button" class="btn-tool" id="btn-read" aria-label="Escuchar narración de la sección actual">🔊 Narrar sección</button>
+            <button type="button" class="btn-tool" id="btn-stop-read" style="display:none;" aria-label="Detener narración en voz alta">⏹ Detener voz</button>
+        </div>
+    </div>
+
+    <div class="progress-track" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="6" aria-label="Progreso de módulos de la Sesión 01">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <main id="contenido-principal" class="container">
+        <!-- Encabezado Único y Estructurado (Sección 4.3 ACACIA) -->
+        <header class="session-header">
+            <span class="unit-tag">Unidad I · Sesión 01 · Recurso Accesible (UDL / WCAG)</span>
+            <h1>Introducción a la Seguridad e Higiene y Conceptos Básicos</h1>
+            <p>
+                Material didáctico interactivo configurado bajo criterios de accesibilidad digital (tipografía sin gracias, alto contraste independiente del color, tablas simples, descripciones alternativas completas y navegación por teclado).
+            </p>
+        </header>
+
+        <!-- Navegación entre las 6 secciones temáticas (Cada una con título único - Sección 4.3) -->
+        <nav class="tabs-nav" role="tablist" aria-label="Secciones de la Sesión 01 (Use flechas izquierda y derecha para navegar)">
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="panel-1" tabindex="0">1. Encuadre e Historia</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">2. Importancia y Cifras</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">3. Conceptos Técnicos</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-4" aria-selected="false" aria-controls="panel-4" tabindex="-1">4. Dinámica 1: Casos</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-5" aria-selected="false" aria-controls="panel-5" tabindex="-1">5. Incidentes y Quiz</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-6" aria-selected="false" aria-controls="panel-6" tabindex="-1">6. Guía de Accesibilidad</button>
+        </nav>
+
+        <!-- ======================================================================
+             SECCIÓN 1: ENCUADRE, OBJETIVOS E HISTORIA
+             ====================================================================== -->
+        <section id="panel-1" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-1" tabindex="0">
+            <div class="content-card">
+                <h2>1. Objetivos de Aprendizaje de la Sesión 01</h2>
+                <div class="callout-box">
+                    <h3>Objetivo Introductorio</h3>
+                    <p>
+                        Al finalizar la sesión, el estudiante aprenderá los antecedentes de la seguridad e higiene laboral y los conceptos de <strong>peligro, riesgo, accidente e incidente</strong>, mediante el análisis correcto del material audiovisual, casos y ejemplos presentados.
+                    </p>
+                </div>
+                <div class="callout-box">
+                    <h3>Objetivo Técnico de la Unidad I</h3>
+                    <p>
+                        Al finalizar la sesión, el estudiante será capaz de reconocer y diferenciar con precisión técnica los conceptos fundamentales de seguridad e higiene (<strong>salud, peligro, riesgo, consecuencia, incidente y accidente</strong>) para la prevención de actos y condiciones inseguras, fundamentándose en el marco legal de la Ley Federal del Trabajo y la teoría de la accidentalidad de Bird.
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>2. Antecedentes: Historia de la Seguridad e Higiene</h2>
+                <p>
+                    A continuación se presenta la descripción estructurada de la evolución histórica ilustrada en el material de clase, desde las civilizaciones antiguas hasta la gestión preventiva contemporánea:
+                </p>
+                <div class="grid-cards">
+                    <article class="item-card">
+                        <span class="badge-label">Etapa 1 · Antigüedad</span>
+                        <h3>Oficios Artesanales y Primeros Registros</h3>
+                        <p>
+                            En civilizaciones como el antiguo Egipto, canteros, herreros en fragua y trabajadores de telares realizaban tareas manuales de alto esfuerzo físico. Desde entonces surgieron pergaminos y registros tempranos sobre las lesiones asociadas a cada oficio.
+                        </p>
+                    </article>
+                    <article class="item-card">
+                        <span class="badge-label">Etapa 2 · Revolución Industrial</span>
+                        <h3>Mecanización y Primeros Auxilios</h3>
+                        <p>
+                            Con la máquina de vapor, locomotoras y grandes fábricas textiles, la producción se aceleró, incrementando también los accidentes graves. Esto impulsó la creación de puestos de primeros auxilios (<em>First Aid</em>) y las primeras leyes de protección obrera.
+                        </p>
+                    </article>
+                    <article class="item-card">
+                        <span class="badge-label">Etapa 3 · Época Contemporánea</span>
+                        <h3>Prevención Integral y Equipo de Protección</h3>
+                        <p>
+                            Actualmente la seguridad abarca tanto talleres e industrias (uso de casco, gafas y respiradores) como entornos administrativos y de cómputo (ergonomía y señalización preventiva) bajo estándares normativos estrictos.
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>3. Secuencia de Actividades Planificadas</h2>
+                <ol class="acacia-list">
+                    <li>Objetivo</li>
+                    <li>Encuadre y Evaluación Diagnóstica</li>
+                    <li>Lluvia de ideas</li>
+                    <li>Dinámica 1: Identificación Práctica</li>
+                    <li>Marco Legal y Teoría de Bird</li>
+                    <li>Ejercicio: Análisis Grupal de Casos</li>
+                    <li>Resumen y Actividad de Aprendizaje (ADA 2)</li>
+                </ol>
+            </div>
+
+            <div class="panel-footer">
+                <span>Sección 1 de 6</span>
+                <button type="button" class="btn-action" onclick="activateTab(2)">Continuar a Importancia y Cifras →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 2: IMPORTANCIA DE LA SEGURIDAD E HIGIENE Y CIFRAS EN MÉXICO
+             ====================================================================== -->
+        <section id="panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-2" tabindex="0">
+            <div class="content-card">
+                <h2>1. ¿Por qué es importante la Seguridad e Higiene?</h2>
+                <div class="callout-box callout-warn">
+                    <h3>[Reflexión] La vida real no tiene vidas extra</h3>
+                    <p>
+                        «Sería maravilloso que la vida fuera como un videojuego, tener tres vidas y poder volver a jugar hasta ser una nueva y mejor versión de nosotros mismos.»
+                    </p>
+                </div>
+                <p>
+                    Dentro de la empresa, la <strong>seguridad e higiene</strong> se encarga de proteger la salud de los trabajadores, de manera tal que se puedan prevenir los accidentes y enfermedades relacionadas con la actividad laboral.
+                </p>
+                <p>
+                    Existen determinados trabajos que son peligrosos por sí solos; pero si además del peligro propio de la actividad sumamos la <strong>falta de medidas de prevención</strong>, ocurren situaciones críticas como:
+                </p>
+                <ul class="acacia-bullets">
+                    <li><strong>Uso inadecuado del casco de seguridad:</strong> Trabajadores en obra civil sobre estructuras de varilla portando el casco mal colocado o sin ajuste correcto.</li>
+                    <li><strong>Operación de herramientas sin protección:</strong> Utilizar un esmeril angular para cortar material en el suelo sin careta o gafas de protección ocular ni resguardo en extremidades.</li>
+                </ul>
+                <div class="callout-box">
+                    <h3>[Factor Humano] En el trabajo vs. En el hogar</h3>
+                    <p>
+                        En una organización, laboralmente <strong>somos reemplazables</strong>; sin embargo, para <strong>nuestra familia</strong> (madre, padre, hijas e hijos que nos esperan en casa) somos únicos e irremplazables.
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>2. Estadísticas de Accidentes de Trabajo en México (STPS e IMSS)</h2>
+                <p>
+                    Los siguientes datos oficiales de la Secretaría del Trabajo y Previsión Social (STPS) y el Instituto Mexicano del Seguro Social (IMSS) muestran la magnitud del problema en México:
+                </p>
+
+                <!-- Tabla simple bidimensional sin celdas combinadas (Secciones 4.2 y 4.5 ACACIA) -->
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 1. Indicadores nacionales de accidentes de trabajo y mortalidad en México (STPS / IMSS)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Indicador Estadístico</th>
+                                <th scope="col">Cifra Registrada</th>
+                                <th scope="col">Periodo / Frecuencia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Total de accidentes de trabajo registrados</td>
+                                <td>418,094 casos</td>
+                                <td>Año 2016</td>
+                            </tr>
+                            <tr>
+                                <td>Total de accidentes de trabajo registrados</td>
+                                <td>201,310 casos</td>
+                                <td>Año 2018</td>
+                            </tr>
+                            <tr>
+                                <td>Defunciones derivadas de accidentes laborales</td>
+                                <td>303 defunciones (0.3% del total)</td>
+                                <td>Año 2018</td>
+                            </tr>
+                            <tr>
+                                <td>Promedio diario de accidentes laborales</td>
+                                <td>1,150 accidentes</td>
+                                <td>Por día</td>
+                            </tr>
+                            <tr>
+                                <td>Promedio horario de accidentes laborales</td>
+                                <td>48 accidentes</td>
+                                <td>Cada hora</td>
+                            </tr>
+                            <tr>
+                                <td>Exposición continua al riesgo laboral</td>
+                                <td>1 persona</td>
+                                <td>Por minuto</td>
+                            </tr>
+                            <tr>
+                                <td>Accidentes registrados en hombres</td>
+                                <td>133,738 casos</td>
+                                <td>Año 2018 (Causa principal: fallas al asegurar o prevenir)</td>
+                            </tr>
+                            <tr>
+                                <td>Accidentes registrados en mujeres</td>
+                                <td>67,572 incidentes</td>
+                                <td>Año 2018 (Causa principal: fallas al asegurar o prevenir)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>3. Accidentes Laborales por Sector Ocupacional (Orden Descendente)</h3>
+                <p>
+                    Cada barra utiliza textura diagonal de alto contraste además del valor numérico explícito, cumpliendo la pauta de no depender únicamente del color (Sección 4.8):
+                </p>
+
+                <div role="list" aria-label="Clasificación de accidentes laborales por sector ocupacional">
+                    <div class="sector-item" role="listitem">
+                        <div class="sector-header">
+                            <span>1. Actividades elementales (ayudantes de construcción, trabajo del hogar, repartidores)</span>
+                            <span>56,541 accidentes</span>
+                        </div>
+                        <div class="pattern-track" aria-hidden="true"><div class="pattern-fill" style="width: 100%;"></div></div>
+                    </div>
+
+                    <div class="sector-item" role="listitem">
+                        <div class="sector-header">
+                            <span>2. Operadores de maquinaria industrial (ensambladores, choferes y transporte)</span>
+                            <span>31,025 casos</span>
+                        </div>
+                        <div class="pattern-track" aria-hidden="true"><div class="pattern-fill" style="width: 54.9%;"></div></div>
+                    </div>
+
+                    <div class="sector-item" role="listitem">
+                        <div class="sector-header">
+                            <span>3. Comercio y agentes de ventas</span>
+                            <span>29,222 casos</span>
+                        </div>
+                        <div class="pattern-track" aria-hidden="true"><div class="pattern-fill" style="width: 51.7%;"></div></div>
+                    </div>
+
+                    <div class="sector-item" role="listitem">
+                        <div class="sector-header">
+                            <span>4. Periodistas y Profesionistas (técnicos, ingenieros eléctricos/telecom, biólogos, abogados)</span>
+                            <span>21,209 accidentes</span>
+                        </div>
+                        <div class="pattern-track" aria-hidden="true"><div class="pattern-fill" style="width: 37.5%;"></div></div>
+                    </div>
+
+                    <div class="sector-item" role="listitem">
+                        <div class="sector-header">
+                            <span>5. Artesanos (herreros, carpinteros y albañiles)</span>
+                            <span>20,347 casos</span>
+                        </div>
+                        <div class="pattern-track" aria-hidden="true"><div class="pattern-fill" style="width: 36.0%;"></div></div>
+                    </div>
+
+                    <div class="sector-item" role="listitem">
+                        <div class="sector-header">
+                            <span>6. Trabajadores auxiliares y actividades administrativas (secretarias, cajeros, capturistas)</span>
+                            <span>20,212 accidentes</span>
+                        </div>
+                        <div class="pattern-track" aria-hidden="true"><div class="pattern-fill" style="width: 35.7%;"></div></div>
+                    </div>
+
+                    <div class="sector-item" role="listitem">
+                        <div class="sector-header">
+                            <span>7. Servicios personales y vigilancia (guardias, bomberos, policías, tránsito, meseros)</span>
+                            <span>16,443 casos</span>
+                        </div>
+                        <div class="pattern-track" aria-hidden="true"><div class="pattern-fill" style="width: 29.1%;"></div></div>
+                    </div>
+
+                    <div class="sector-item" role="listitem">
+                        <div class="sector-header">
+                            <span>8. Funcionarios públicos, directores financieros y dirigentes sindicales</span>
+                            <span>3,558 accidentes</span>
+                        </div>
+                        <div class="pattern-track" aria-hidden="true"><div class="pattern-fill" style="width: 6.3%;"></div></div>
+                    </div>
+
+                    <div class="sector-item" role="listitem">
+                        <div class="sector-header">
+                            <span>9. Trabajadores en actividades agrícolas, ganaderas, forestales, caza y pesca</span>
+                            <span>2,753 accidentes</span>
+                        </div>
+                        <div class="pattern-track" aria-hidden="true"><div class="pattern-fill" style="width: 4.9%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(1)">← Anterior: Encuadre e Historia</button>
+                <button type="button" class="btn-action" onclick="activateTab(3)">Continuar a Conceptos Técnicos →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 3: CONCEPTOS FUNDAMENTALES
+             ====================================================================== -->
+        <section id="panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-3" tabindex="0">
+            <div class="content-card">
+                <h2>Conceptos Fundamentales de Seguridad e Higiene</h2>
+                <p>
+                    Estudia la definición técnica exacta de cada término y su diferenciación operativa. Los cambios de idioma en títulos de obras extranjeras están marcados semánticamente con el atributo <code lang="en">lang="en"</code> para una correcta pronunciación en lectores de pantalla (Sección 3.5 ACACIA).
+                </p>
+
+                <div class="grid-cards">
+                    <article class="item-card">
+                        <span class="badge-label">Definición 01</span>
+                        <h3>Seguridad</h3>
+                        <p>
+                            Conjunto de acciones que permiten <strong>reconocer y evaluar los riesgos</strong>, y establecer las medidas necesarias para prevenir los accidentes.
+                        </p>
+                        <div class="callout-box">
+                            <p><strong>Material audiovisual de análisis:</strong> Extracto del documental <cite lang="en">"Blackfish"</cite> (2013) – Caso Loro Parque.</p>
+                        </div>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Definición 02</span>
+                        <h3>Salud (Organización Mundial de la Salud - OMS)</h3>
+                        <p>
+                            «La salud es un estado de <strong>bienestar físico, mental y social</strong>, con capacidad de funcionamiento, y no sólo la ausencia de afecciones o enfermedades.»
+                        </p>
+                        <div class="callout-box callout-warn">
+                            <p><strong>[Lo que NO es salud]</strong> La salud mental es tan crítica como la física. Casos públicos como los de <strong>Robin Williams</strong> (actor y comediante) y <strong>Chester Bennington</strong> (vocalista de <span lang="en">Linkin Park</span>), quienes fallecieron por depresión pese a mostrar una apariencia sonriente días antes, demuestran que la ausencia de síntomas físicos visibles no equivale a salud integral.</p>
+                        </div>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Definición 03</span>
+                        <h3>Peligro</h3>
+                        <p>
+                            <strong>Fuente con un potencial para causar un daño</strong> que tiene un determinado elemento (factor de riesgo), por su naturaleza o características propias.
+                        </p>
+                        <div class="callout-box">
+                            <p><strong>Ejemplo audiovisual:</strong> <cite>"Niño electrocutado en 15 años"</cite>. La corriente eléctrica de alta tensión constituye la fuente intrínseca de peligro.</p>
+                        </div>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Definición 04</span>
+                        <h3>Riesgo</h3>
+                        <p>
+                            Es la <strong>probabilidad</strong> de que se alcance el potencial de daño durante el uso, contacto o exposición a un determinado elemento peligroso.
+                        </p>
+                        <div class="formula-banner" role="math" aria-label="Fórmula: Peligro multiplicado por Exposición es igual a Riesgo">
+                            Peligro × Exposición = Riesgo
+                        </div>
+                        <p>
+                            <strong>Referencia audiovisual:</strong> Clip de <cite>"Madagascar 2"</cite> — <em>«RIESGO: Las probabilidades de ocurrencia del evento son conocidas»</em>.
+                        </p>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Definición 05</span>
+                        <h3>Consecuencia</h3>
+                        <p>
+                            Son el <strong>resultado</strong> de hacer contacto con una fuente peligrosa, que ocasiona un daño físico, biológico o material.
+                        </p>
+                        <div class="callout-box callout-warn">
+                            <p><strong>[Advertencia Técnica]</strong> No confundir <em>consecuencia</em> (el daño materializado: quemadura, fractura, amputación) con <em>riesgo</em> (la probabilidad previa de que ocurra).</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(2)">← Anterior: Importancia y Cifras</button>
+                <button type="button" class="btn-action" onclick="activateTab(4)">Continuar a Dinámica 1 →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 4: DINÁMICA 1 - IDENTIFICACIÓN PRÁCTICA
+             ====================================================================== -->
+        <section id="panel-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-4" tabindex="0">
+            <div class="content-card">
+                <h2>Dinámica 1: Identificación Práctica en Situaciones Reales</h2>
+                <p>
+                    Analiza con atención las descripciones alternativas detalladas (Sección 4.1 ACACIA) de las tres situaciones reales de trabajo expuestas en la sesión. Para cada escenario identifica:
+                </p>
+                <ol class="acacia-list">
+                    <li><strong>Peligro:</strong> La fuente o condición insegura.</li>
+                    <li><strong>Riesgo:</strong> La exposición o probabilidad de contacto con ese peligro.</li>
+                    <li><strong>Consecuencia:</strong> El daño biológico o lesión física resultante.</li>
+                </ol>
+            </div>
+
+            <!-- Escenario 1 -->
+            <article class="scenario-box">
+                <h3>Escenario 1: Operaciones en Almacén</h3>
+                <figure class="scene-description">
+                    <figcaption>Descripción alternativa de la imagen del Escenario 1:</figcaption>
+                    <p>
+                        Un trabajador que porta casco de seguridad y chaleco de alta visibilidad camina por el pasillo central de un almacén rodeado de estanterías metálicas con cajas apiladas. Sobre el piso de concreto hay un charco extenso de líquido derramado y un letrero plegable amarillo de advertencia con el texto en inglés <span lang="en">"CAUTION"</span> y el pictograma de una persona resbalando.
+                    </p>
+                </figure>
+
+                <div class="field-block">
+                    <label for="esc1-peligro">1) Selecciona el Peligro (fuente o condición insegura):</label>
+                    <select id="esc1-peligro">
+                        <option value="">-- Elige una respuesta --</option>
+                        <option value="ok">Líquido derramado sobre el piso del pasillo (superficie resbaladiza)</option>
+                        <option value="no1">Esguince de tobillo o contusión craneal</option>
+                        <option value="no2">El acto de resbalar al caminar</option>
+                    </select>
+                </div>
+
+                <div class="field-block">
+                    <label for="esc1-riesgo">2) Selecciona el Riesgo (exposición o probabilidad de contacto):</label>
+                    <select id="esc1-riesgo">
+                        <option value="">-- Elige una respuesta --</option>
+                        <option value="no1">El charco de líquido en el suelo</option>
+                        <option value="ok">Probabilidad de resbalar y caer al transitar sobre el área húmeda</option>
+                        <option value="no2">Fractura de muñeca</option>
+                    </select>
+                </div>
+
+                <div class="field-block">
+                    <label for="esc1-consecuencia">3) Selecciona la Consecuencia (daño biológico o lesión física):</label>
+                    <select id="esc1-consecuencia">
+                        <option value="">-- Elige una respuesta --</option>
+                        <option value="no1">Falta de limpieza inmediata del derrame</option>
+                        <option value="no2">Probabilidad de caída al mismo nivel</option>
+                        <option value="ok">Traumatismos, esguinces, fracturas o contusiones por caída</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn-action" onclick="evaluarEscenario(1)">Comprobar Escenario 1</button>
+                <div id="res-esc-1" class="feedback-panel" role="status" aria-live="polite"></div>
+            </article>
+
+            <!-- Escenario 2 -->
+            <article class="scenario-box">
+                <h3>Escenario 2: Máquina en Movimiento</h3>
+                <figure class="scene-description">
+                    <figcaption>Descripción alternativa de la imagen del Escenario 2:</figcaption>
+                    <p>
+                        Maquinaria industrial pesada en funcionamiento con grandes poleas metálicas y bandas de transmisión girando a alta velocidad sin resguardo. La rejilla protectora de malla metálica se encuentra retirada y apoyada en el suelo frente a la máquina, junto a una etiqueta amarilla que advierte en inglés: <span lang="en">"DANGER: Exposed moving parts. Entanglement hazard"</span> (Peligro: partes móviles expuestas, riesgo de atrapamiento).
+                    </p>
+                </figure>
+
+                <div class="field-block">
+                    <label for="esc2-peligro">1) Selecciona el Peligro (fuente o condición insegura):</label>
+                    <select id="esc2-peligro">
+                        <option value="">-- Elige una respuesta --</option>
+                        <option value="no1">Amputación de dedos o extremidades superiores</option>
+                        <option value="ok">Poleas y bandas de transmisión en movimiento sin guarda de seguridad</option>
+                        <option value="no2">Atrapamiento mecánico durante la operación</option>
+                    </select>
+                </div>
+
+                <div class="field-block">
+                    <label for="esc2-riesgo">2) Selecciona el Riesgo (exposición o probabilidad de contacto):</label>
+                    <select id="esc2-riesgo">
+                        <option value="">-- Elige una respuesta --</option>
+                        <option value="ok">Probabilidad de atrapamiento o contacto con los mecanismos giratorios expuestos</option>
+                        <option value="no1">La rejilla metálica desmontada</option>
+                        <option value="no2">Desgarro muscular y fractura expuesta</option>
+                    </select>
+                </div>
+
+                <div class="field-block">
+                    <label for="esc2-consecuencia">3) Selecciona la Consecuencia (daño biológico o lesión física):</label>
+                    <select id="esc2-consecuencia">
+                        <option value="">-- Elige una respuesta --</option>
+                        <option value="no1">Bandas girando sin protección</option>
+                        <option value="ok">Aplastamiento, laceraciones severas, fracturas o amputación de extremidades</option>
+                        <option value="no2">Cercanía del operador a la máquina</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn-action" onclick="evaluarEscenario(2)">Comprobar Escenario 2</button>
+                <div id="res-esc-2" class="feedback-panel" role="status" aria-live="polite"></div>
+            </article>
+
+            <!-- Escenario 3 -->
+            <article class="scenario-box">
+                <h3>Escenario 3: Sustancia Química (Ácido Clorhídrico Concentrado - HCl)</h3>
+                <figure class="scene-description">
+                    <figcaption>Descripción alternativa de la imagen del Escenario 3:</figcaption>
+                    <p>
+                        Frasco de vidrio transparente con tapón esmerilado y etiqueta blanca con la leyenda en inglés <span lang="en">"HYDROCHLORIC ACID CONC"</span> (Ácido clorhídrico concentrado) acompañada del pictograma de peligro del Sistema Globalmente Armonizado (rombo con borde rojo que muestra un líquido corroyendo una superficie metálica y una mano). A un costado del frasco se observa un líquido derramado corroyendo una esponja sobre la mesa de laboratorio.
+                    </p>
+                </figure>
+
+                <div class="field-block">
+                    <label for="esc3-peligro">1) Selecciona el Peligro (fuente o condición insegura):</label>
+                    <select id="esc3-peligro">
+                        <option value="">-- Elige una respuesta --</option>
+                        <option value="ok">Sustancia química corrosiva (Ácido clorhídrico concentrado)</option>
+                        <option value="no1">Quemadura química de tercer grado en la piel</option>
+                        <option value="no2">Salpicadura en ojos o manos</option>
+                    </select>
+                </div>
+
+                <div class="field-block">
+                    <label for="esc3-riesgo">2) Selecciona el Riesgo (exposición o probabilidad de contacto):</label>
+                    <select id="esc3-riesgo">
+                        <option value="">-- Elige una respuesta --</option>
+                        <option value="no1">El frasco de vidrio</option>
+                        <option value="ok">Exposición dérmica, ocular o inhalatoria por contacto directo, salpicadura o derrame</option>
+                        <option value="no2">Lesión corneal irreversible</option>
+                    </select>
+                </div>
+
+                <div class="field-block">
+                    <label for="esc3-consecuencia">3) Selecciona la Consecuencia (daño biológico o lesión física):</label>
+                    <select id="esc3-consecuencia">
+                        <option value="">-- Elige una respuesta --</option>
+                        <option value="no1">Derrame sobre la mesa metálica</option>
+                        <option value="no2">Inhalación de vapores corrosivos</option>
+                        <option value="ok">Quemaduras químicas graves en piel, daño ocular permanente o irritación pulmonar</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn-action" onclick="evaluarEscenario(3)">Comprobar Escenario 3</button>
+                <div id="res-esc-3" class="feedback-panel" role="status" aria-live="polite"></div>
+            </article>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(3)">← Anterior: Conceptos Técnicos</button>
+                <button type="button" class="btn-action" onclick="activateTab(5)">Continuar a Incidentes y Quiz →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 5: INCIDENTES Y AUTOEVALUACIÓN
+             ====================================================================== -->
+        <section id="panel-5" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-5" tabindex="0">
+            <div class="content-card">
+                <h2>1. Concepto de Incidente</h2>
+                <div class="callout-box">
+                    <h3>Definición</h3>
+                    <p>
+                        Un <strong>incidente</strong> es un <strong>evento que tuvo el potencial de ser un accidente</strong>, pero en el que no se llegó a producir una lesión personal ni un daño material grave. Constituye una señal de alerta temprana para corregir actos o condiciones inseguras antes de que ocurra una tragedia.
+                    </p>
+                </div>
+
+                <h3>Ejemplos Illustrativos de Incidentes</h3>
+                <div class="grid-cards">
+                    <article class="item-card">
+                        <span class="badge-label">Caso 01</span>
+                        <h3>Tropiezo en Escaleras</h3>
+                        <p>
+                            Una persona pierde el equilibrio al descender por unos escalones, pero logra sujetarse a tiempo y evita la caída sin sufrir lesiones.
+                        </p>
+                    </article>
+                    <article class="item-card">
+                        <span class="badge-label">Caso 02</span>
+                        <h3>Caída de Caja desde Alturas</h3>
+                        <p>
+                            Personal caminando por un pasillo cuando cae una caja desde un estante elevado pasando a pocos centímetros de su cuerpo, sin golpearlo.
+                        </p>
+                    </article>
+                    <article class="item-card">
+                        <span class="badge-label">Caso 03</span>
+                        <h3>Caída de Bote de Pintura</h3>
+                        <p>
+                            Una persona realiza trabajos de pintura en altura y se le resbala un bote de pintura, cayendo al suelo sin impactar a nadie debajo.
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>2. Autoevaluación Formativa de la Sesión 01</h2>
+                <p>Selecciona la respuesta correcta para cada reactivo:</p>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <p><strong>Pregunta 1:</strong> ¿Cuál es la expresión técnica correcta para calcular o definir el Riesgo?</p>
+                    <button type="button" class="quiz-choice" onclick="verificarQuiz(this, false, 'fb-q1')">A) Peligro + Consecuencia = Riesgo</button>
+                    <button type="button" class="quiz-choice" onclick="verificarQuiz(this, true, 'fb-q1')">B) Peligro × Exposición = Riesgo</button>
+                    <button type="button" class="quiz-choice" onclick="verificarQuiz(this, false, 'fb-q1')">C) Incidente + Acto inseguro = Riesgo</button>
+                    <div id="fb-q1" class="feedback-panel" role="status" aria-live="polite"></div>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <p><strong>Pregunta 2:</strong> Un operador trabaja frente a poleas girando sin guarda de protección y sufre el atrapamiento y fractura de su mano. ¿Qué representa la fractura?</p>
+                    <button type="button" class="quiz-choice" onclick="verificarQuiz(this, false, 'fb-q2')">A) El peligro</button>
+                    <button type="button" class="quiz-choice" onclick="verificarQuiz(this, false, 'fb-q2')">B) El riesgo</button>
+                    <button type="button" class="quiz-choice" onclick="verificarQuiz(this, true, 'fb-q2')">C) La consecuencia</button>
+                    <div id="fb-q2" class="feedback-panel" role="status" aria-live="polite"></div>
+                </div>
+
+                <div>
+                    <p><strong>Pregunta 3:</strong> Una caja cae desde un nivel superior justo detrás de un trabajador que caminaba por el almacén, sin causarle daño. ¿Cómo se clasifica este suceso?</p>
+                    <button type="button" class="quiz-choice" onclick="verificarQuiz(this, true, 'fb-q3')">A) Incidente (evento con potencial de ser un accidente)</button>
+                    <button type="button" class="quiz-choice" onclick="verificarQuiz(this, false, 'fb-q3')">B) Enfermedad de trabajo</button>
+                    <button type="button" class="quiz-choice" onclick="verificarQuiz(this, false, 'fb-q3')">C) Equipo de protección personal</button>
+                    <div id="fb-q3" class="feedback-panel" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(4)">← Anterior: Dinámica 1</button>
+                <button type="button" class="btn-action" onclick="activateTab(6)">Ver Pautas de Accesibilidad Aplicadas →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 6: CUMPLIMIENTO DE PAUTAS ACACIA / UDL / WCAG
+             ====================================================================== -->
+        <section id="panel-6" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-6" tabindex="0">
+            <div class="content-card">
+                <h2>Configuración de Accesibilidad Digital Implementada</h2>
+                <p>
+                    Este recurso HTML5 ha sido construido aplicando rigurosamente las recomendaciones de la <em>Guía para la Creación de Presentaciones Accesibles</em> (Proyecto ACACIA PT. 2 EMPODERA – Gutiérrez y Restrepo &amp; Martínez Rodríguez), basada en los principios del Diseño Universal para el Aprendizaje (UDL) y las pautas WCAG (ISO/IEC 40500):
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 2. Matriz de cumplimiento de criterios de accesibilidad digital (ACACIA / WCAG)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Pauta de la Guía ACACIA</th>
+                                <th scope="col">Implementación Técnica en este HTML5</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>3.1 y 3.2 Tipografía y tamaños mínimos</strong></td>
+                                <td>Uso de fuente sin gracias <code>Trebuchet MS</code> (nunca fuentes con <em>Serif</em>) y tamaño base superior a 14 pt (~20 px escalable hasta 28 px).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3.5 Marcado de cambios de idioma</strong></td>
+                                <td>Uso explícito del atributo <code>lang="en"</code> en términos extranjeros (<span lang="en">Blackfish</span>, <span lang="en">Caution</span>, <span lang="en">Hydrochloric Acid</span>) para que los lectores de pantalla cambien la pronunciación automáticamente.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4.1 Texto alternativo en objetos</strong></td>
+                                <td>Descripciones textuales detalladas (<code>&lt;figure&gt;</code> y <code>&lt;figcaption&gt;</code>) para todas las escenas visuales, gráficas e ilustraciones.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4.2 y 4.5 Tablas simples y encabezados</strong></td>
+                                <td>Tablas bidimensionales limpias con <code>&lt;caption&gt;</code> y <code>&lt;th scope="col"&gt;</code>, sin celdas combinadas, divididas ni filas en blanco.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4.3 Títulos únicos y estructura</strong></td>
+                                <td>Cada sección cuenta con un encabezado jerárquico único (<code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>) para facilitar la navegación por esquema.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4.7 Orden lógico de lectura</strong></td>
+                                <td>Flujo lineal en el DOM sin cuadros de texto flotantes desordenados ni información crítica oculta en pies de página.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4.8 y 4.11 Percepción del color y contraste</strong></td>
+                                <td>Evita depender exclusivamente del rojo, verde o naranja; incorpora texturas diagonales en gráficos, iconos/etiquetas textuales y contraste verificado AA/AAA.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4.12 Espaciado entre párrafos</strong></td>
+                                <td>Separación controlada mediante márgenes CSS (<code>margin-bottom</code>), eliminando por completo las líneas en blanco vacías.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6. Métodos abreviados de teclado</strong></td>
+                                <td>Soporte completo de teclado: <kbd>Tab</kbd> para avanzar, <kbd>Mayús</kbd>+<kbd>Tab</kbd> para retroceder, <kbd>Flecha Izquierda</kbd> / <kbd>Flecha Derecha</kbd> entre pestañas y <kbd>Alt</kbd>+<kbd>L</kbd> para activar la narración en voz alta.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="callout-box">
+                    <h3>Referencia Bibliográfica de Accesibilidad</h3>
+                    <p>
+                        Gutiérrez y Restrepo, E., &amp; Martínez Rodríguez, F. (2016). <em>Guía para la creación de presentaciones accesibles en Power Point</em>. Proyecto ACACIA PT. 2 EMPODERA (Licencia Creative Commons Atribución-NoComercial-CompartirIgual).
+                    </p>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(5)">← Anterior: Incidentes y Quiz</button>
+                <button type="button" class="btn-action" onclick="activateTab(1)">↻ Volver a la Sección 1</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const totalTabs = 6;
+        const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+
+        function activateTab(tabIndex) {
+            stopSpeech();
+            for (let i = 1; i <= totalTabs; i++) {
+                const panel = document.getElementById(`panel-${i}`);
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const isSelected = (i === tabIndex);
+
+                panel.classList.toggle('active', isSelected);
+                btn.setAttribute('aria-selected', isSelected);
+                btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+            }
+
+            const progressFill = document.getElementById('progress-fill');
+            const progressTrack = progressFill.parentElement;
+            progressFill.style.width = `${(tabIndex / totalTabs) * 100}%`;
+            progressTrack.setAttribute('aria-valuenow', tabIndex);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navegación accesible por teclado en pestañas (Flecha Izquierda / Flecha Derecha - Pauta 6 ACACIA)
+        tabButtons.forEach((btn, idx) => {
+            btn.addEventListener('click', () => activateTab(idx + 1));
+            btn.addEventListener('keydown', (e) => {
+                let targetIdx = null;
+                if (e.key === 'ArrowRight') {
+                    targetIdx = (idx + 1) % totalTabs;
+                } else if (e.key === 'ArrowLeft') {
+                    targetIdx = (idx - 1 + totalTabs) % totalTabs;
+                } else if (e.key === 'Home') {
+                    targetIdx = 0;
+                } else if (e.key === 'End') {
+                    targetIdx = totalTabs - 1;
+                }
+                if (targetIdx !== null) {
+                    e.preventDefault();
+                    activateTab(targetIdx + 1);
+                    tabButtons[targetIdx].focus();
+                }
+            });
+        });
+
+        // Control de tamaño de fuente (Mínimo garantizado >= 14pt / base 20px)
+        let currentScale = 1;
+        document.getElementById('btn-inc-font').addEventListener('click', () => {
+            if (currentScale < 1.45) {
+                currentScale = Math.round((currentScale + 0.1) * 10) / 10;
+                document.documentElement.style.setProperty('--font-scale', currentScale);
+            }
+        });
+
+        document.getElementById('btn-dec-font').addEventListener('click', () => {
+            if (currentScale > 0.85) {
+                currentScale = Math.round((currentScale - 0.1) * 10) / 10;
+                document.documentElement.style.setProperty('--font-scale', currentScale);
+            }
+        });
+
+        // Modo Lectura Fácil / Dislexia (Sección 3.1 y 4.12)
+        const btnDyslexia = document.getElementById('btn-dyslexia');
+        btnDyslexia.addEventListener('click', () => {
+            const active = btnDyslexia.getAttribute('aria-pressed') === 'true';
+            btnDyslexia.setAttribute('aria-pressed', !active);
+            if (!active) {
+                document.documentElement.setAttribute('data-dyslexic', 'true');
+            } else {
+                document.documentElement.removeAttribute('data-dyslexic');
+            }
+        });
+
+        // Selector de contraste (Estándar / Oscuro / Alto Contraste AAA)
+        const themeList = ['standard', 'dark', 'high-contrast'];
+        const themeNames = ['Contraste: Estándar', 'Contraste: Oscuro', 'Contraste: Alto AAA'];
+        let themeIdx = 0;
+
+        document.getElementById('btn-theme').addEventListener('click', (e) => {
+            themeIdx = (themeIdx + 1) % themeList.length;
+            const selected = themeList[themeIdx];
+            if (selected === 'standard') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', selected);
+            }
+            e.target.textContent = themeNames[themeIdx];
+        });
+
+        // Narración en Voz Alta (Web Speech API - Soporte UDL auditivo)
+        const btnRead = document.getElementById('btn-read');
+        const btnStopRead = document.getElementById('btn-stop-read');
+
+        function stopSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            btnRead.style.display = 'inline-flex';
+            btnStopRead.style.display = 'none';
+        }
+
+        function startSpeech() {
+            if (!('speechSynthesis' in window)) {
+                alert('Este navegador no dispone de síntesis de voz.');
+                return;
+            }
+            stopSpeech();
+            const activePanel = document.querySelector('.tab-panel.active');
+            const utterance = new SpeechSynthesisUtterance(activePanel.innerText);
+            utterance.lang = 'es-MX';
+            utterance.rate = 0.95;
+            utterance.onend = stopSpeech;
+            utterance.onerror = stopSpeech;
+
+            btnRead.style.display = 'none';
+            btnStopRead.style.display = 'inline-flex';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        btnRead.addEventListener('click', startSpeech);
+        btnStopRead.addEventListener('click', stopSpeech);
+
+        // Atajo de teclado Alt + L para iniciar/detener narración
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey && (e.key === 'l' || e.key === 'L')) {
+                e.preventDefault();
+                if (btnStopRead.style.display === 'inline-flex') {
+                    stopSpeech();
+                } else {
+                    startSpeech();
+                }
+            }
+        });
+
+        // Evaluación Dinámica 1
+        function evaluarEscenario(num) {
+            const p = document.getElementById(`esc${num}-peligro`).value;
+            const r = document.getElementById(`esc${num}-riesgo`).value;
+            const c = document.getElementById(`esc${num}-consecuencia`).value;
+            const panel = document.getElementById(`res-esc-${num}`);
+
+            panel.classList.add('show');
+
+            if (!p || !r || !c) {
+                panel.innerHTML = '<strong>[Aviso]</strong> Selecciona una opción en los tres campos (Peligro, Riesgo y Consecuencia) antes de comprobar.';
+                return;
+            }
+
+            if (p === 'ok' && r === 'ok' && c === 'ok') {
+                panel.innerHTML = '<strong>[Correcto] Excelente identificación técnica:</strong> Diferenciaste adecuadamente la fuente intrínseca (Peligro), la probabilidad/exposición (Riesgo) y el daño físico resultante (Consecuencia).';
+            } else {
+                let observaciones = [];
+                if (p !== 'ok') observaciones.push('Revisa el <strong>Peligro</strong>: identifica el elemento o condición física/química capaz de causar daño.');
+                if (r !== 'ok') observaciones.push('Revisa el <strong>Riesgo</strong>: identifica la probabilidad o exposición al interactuar con dicha fuente.');
+                if (c !== 'ok') observaciones.push('Revisa la <strong>Consecuencia</strong>: identifica la lesión o daño biológico materializado.');
+                panel.innerHTML = '<strong>[Revisión sugerida]</strong><ul class="acacia-bullets" style="margin-top:0.5rem;"><li>' + observaciones.join('</li><li>') + '</li></ul>';
+            }
+        }
+
+        // Evaluación Quiz
+        function verificarQuiz(btn, esCorrecto, feedbackId) {
+            const container = btn.parentElement;
+            container.querySelectorAll('.quiz-choice').forEach(el => {
+                el.classList.remove('is-correct', 'is-incorrect');
+            });
+
+            const fb = document.getElementById(feedbackId);
+            fb.classList.add('show');
+
+            if (esCorrecto) {
+                btn.classList.add('is-correct');
+                fb.innerHTML = '<strong>[Correcto]</strong> Respuesta acertada conforme a las definiciones técnicas de la sesión.';
+            } else {
+                btn.classList.add('is-incorrect');
+                fb.innerHTML = '<strong>[Incorrecto]</strong> Consulta las definiciones en la Sección 3 (Conceptos Técnicos) e inténtalo nuevamente.';
+            }
+        }
+    </script>
+</body>
+</html>
